@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Archivo de la Ciudadela // Catálogo de Personajes Rick &amp; Morty</title>
+
+  <!-- Fuentes Sci-Fi modernas desde Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <!-- Hoja de estilos principal con temática Ciudadela de Ricks y Portales -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- ======================================================================
+       FONDO INMERSIVO DE LA CIUDADELA DE RICKS
+       Incluye soporte automático para images/ciudadela.jpg, retícula holográfica
+       y silueta vectorial arquitectónica sci-fi.
+       ====================================================================== -->
+  <div class="citadel-backdrop" aria-hidden="true">
+    <div class="citadel-custom-bg"></div>
+    <div class="citadel-grid"></div>
+    <div class="citadel-aura"></div>
+    <svg class="citadel-silhouette" viewBox="0 0 1440 520" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="citadelTower" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#00b5cc" stop-opacity="0.34" />
+          <stop offset="55%" stop-color="#112640" stop-opacity="0.92" />
+          <stop offset="100%" stop-color="#080d14" stop-opacity="1" />
+        </linearGradient>
+        <radialGradient id="citadelCore" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#b2df28" stop-opacity="0.55" />
+          <stop offset="55%" stop-color="#00b5cc" stop-opacity="0.22" />
+          <stop offset="100%" stop-color="#080d14" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+
+      <!-- Núcleo energético central de la Ciudadela -->
+      <circle cx="720" cy="270" r="190" fill="url(#citadelCore)" />
+      <circle cx="720" cy="260" r="135" stroke="#00b5cc" stroke-opacity="0.24" stroke-width="1.5" stroke-dasharray="8 8" />
+      <circle cx="720" cy="260" r="102" stroke="#97ce4c" stroke-opacity="0.3" stroke-width="1.5" />
+
+      <!-- Torres laterales izquierda y derecha -->
+      <path d="M60 520V350L95 320V250H140V320L175 350V520H60Z" fill="url(#citadelTower)" />
+      <path d="M210 520V290L248 245V180H292V245L330 290V520H210Z" fill="url(#citadelTower)" />
+      <path d="M365 520V330L420 300V520H365Z" fill="url(#citadelTower)" />
+
+      <!-- Torre central de la Ciudadela -->
+      <path d="M635 520V190L685 110L720 45L755 110L805 190V520H635Z" fill="url(#citadelTower)" />
+      <path d="M510 520V270L570 220H635V520H510Z" fill="url(#citadelTower)" />
+      <path d="M805 520V220H870L930 270V520H805Z" fill="url(#citadelTower)" />
+
+      <!-- Sector derecho -->
+      <path d="M1010 520V300L1065 330V520H1010Z" fill="url(#citadelTower)" />
+      <path d="M1110 520V285L1150 235V165H1195V235L1235 285V520H1110Z" fill="url(#citadelTower)" />
+      <path d="M1280 520V340L1320 310H1385V520H1280Z" fill="url(#citadelTower)" />
+
+      <!-- Destellos luminosos de ventanas y antenas -->
+      <line x1="720" y1="12" x2="720" y2="48" stroke="#b2df28" stroke-width="2" />
+      <circle cx="720" cy="12" r="4" fill="#b2df28" />
+      <rect x="698" y="185" width="44" height="5" rx="2.5" fill="#97ce4c" fill-opacity="0.7" />
+      <rect x="684" y="235" width="72" height="4" rx="2" fill="#00b5cc" fill-opacity="0.65" />
+      <rect x="260" y="275" width="22" height="4" rx="2" fill="#00b5cc" fill-opacity="0.55" />
+      <rect x="1162" y="265" width="22" height="4" rx="2" fill="#97ce4c" fill-opacity="0.55" />
+    </svg>
+    <div class="citadel-scanline"></div>
+  </div>
+
+  <!-- ======================================================================
+       CONTENEDOR PRINCIPAL DE LA APLICACIÓN
+       ====================================================================== -->
+  <div class="app-shell">
+    <header class="hero-header">
+      <div class="hero-badge">
+        <span class="hero-badge-dot" aria-hidden="true"></span>
+        <span>Archivo Central // Ciudadela de Ricks</span>
+      </div>
+      <h1 class="hero-title">Catálogo Interdimensional de Personajes</h1>
+      <p class="hero-subtitle">
+        Explora y filtra los más de <strong>800 expedientes registrados</strong> en The Rick and Morty API
+        mediante parámetros combinados en tiempo real.
+      </p>
+    </header>
+
+    <main>
+      <!-- ====================================================================
+           PANEL DE BÚSQUEDA AVANZADA (SOLO PERSONAJES)
+           Parámetros REST soportados: name, status, species, gender, type
+           ==================================================================== -->
+      <section class="search-panel" aria-label="Búsqueda avanzada de personajes">
+        <div class="search-panel-header">
+          <h2 class="panel-title">
+            <span class="panel-title-icon" aria-hidden="true">◈</span>
+            <span>Consola de Búsqueda Avanzada</span>
+          </h2>
+          <span class="panel-code">ENDPOINT: /API/CHARACTER</span>
+        </div>
+
+        <form id="searchForm" novalidate>
+          <!-- Buscador principal por nombre con debounce de 400 ms -->
+          <div class="search-primary-row">
+            <div class="input-group">
+              <label class="input-label" for="filterName">Buscar por nombre (reactivo)</label>
+              <div class="input-wrapper">
+                <span class="input-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.3-4.3"></path>
+                  </svg>
+                </span>
+                <input
+                  id="filterName"
+                  class="sci-input has-icon"
+                  type="search"
+                  placeholder="Ej. Rick Sanchez, Morty, Birdperson, Summer..."
+                  autocomplete="off"
+                >
+              </div>
+            </div>
+
+            <div class="input-group" style="justify-content: flex-end;">
+              <button type="submit" class="btn btn-portal">
+                Buscar
+              </button>
+            </div>
+          </div>
+
+          <!-- Selectores combinables: Especie, Género y Subespecie/Tipo -->
+          <div class="filters-grid">
+            <div class="input-group">
+              <label class="input-label" for="filterSpecies">Especie</label>
+              <select id="filterSpecies" class="sci-select">
+                <option value="">Todas las especies</option>
+                <option value="Human">Humano</option>
+                <option value="Alien">Alienígena</option>
+                <option value="Humanoid">Humanoide</option>
+                <option value="Robot">Robot</option>
+                <option value="Cronenberg">Cronenberg</option>
+                <option value="Mythological Creature">Criatura Mitológica</option>
+                <option value="Animal">Animal</option>
+                <option value="Disease">Enfermedad</option>
+              </select>
+            </div>
+
+            <div class="input-group">
+              <label class="input-label" for="filterGender">Género</label>
+              <select id="filterGender" class="sci-select">
+                <option value="">Todos los géneros</option>
+                <option value="Male">Masculino</option>
+                <option value="Female">Femenino</option>
+                <option value="Genderless">Sin género</option>
+                <option value="unknown">Desconocido</option>
+              </select>
+            </div>
+
+            <div class="input-group">
+              <label class="input-label" for="filterType">Subespecie / Tipo (opcional)</label>
+              <input
+                id="filterType"
+                class="sci-input"
+                type="text"
+                placeholder="Ej. Parasite, Clone, Superhuman, Pickle..."
+                autocomplete="off"
+              >
+            </div>
+          </div>
+
+          <!-- Píldoras de Estado + Botón Limpiar Filtros -->
+          <div class="status-toolbar">
+            <div class="status-pills-group" role="group" aria-label="Filtrar por estado vital">
+              <span class="status-pills-label">Estado:</span>
+              <button type="button" class="status-pill" data-status="" aria-pressed="true">
+                Todos
+              </button>
+              <button type="button" class="status-pill" data-status="alive" aria-pressed="false">
+                <span class="pill-dot pill-dot--alive" aria-hidden="true"></span>
+                Vivo
+              </button>
+              <button type="button" class="status-pill" data-status="dead" aria-pressed="false">
+                <span class="pill-dot pill-dot--dead" aria-hidden="true"></span>
+                Muerto
+              </button>
+              <button type="button" class="status-pill" data-status="unknown" aria-pressed="false">
+                <span class="pill-dot pill-dot--unknown" aria-hidden="true"></span>
+                Desconocido
+              </button>
+            </div>
+
+            <button type="button" id="clearFiltersBtn" class="btn btn-ghost btn-clear">
+              Limpiar Filtros
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Barra de Telemetría y Conteo -->
+      <section class="results-telemetry" aria-live="polite">
+        <div class="telemetry-stat">
+          <span>Expedientes coincidentes:</span>
+          <strong id="totalCount">0</strong>
+        </div>
+        <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+          <span id="cacheBadge" class="panel-code" hidden>RESPUESTA DESDE CACHÉ</span>
+          <span id="pageSummary" class="telemetry-page">Página 0 de 0</span>
+        </div>
+      </section>
+
+      <!-- Estado de Carga: Portal Giratorio Verde -->
+      <section id="loadingState" class="state-panel" aria-live="polite">
+        <div class="portal-loader" aria-hidden="true">
+          <div class="portal-vortex"></div>
+        </div>
+        <h2 class="state-title">Abriendo portal interdimensional...</h2>
+        <p class="state-description">
+          Sincronizando expedientes de la Ciudadela desde The Rick and Morty API.
+        </p>
+      </section>
+
+      <!-- Estado Vacío Amigable (HTTP 404 sin coincidencias) -->
+      <section id="emptyState" class="state-panel state-panel--empty" hidden aria-live="polite">
+        <h2 class="state-title">Sin registros en este cuadrante</h2>
+        <p class="state-description">
+          No se encontraron personajes con esos parámetros en esta dimensión.
+        </p>
+        <button type="button" id="emptyResetBtn" class="btn btn-portal">
+          Restablecer Filtros
+        </button>
+      </section>
+
+      <!-- Alerta Roja exclusiva para fallos reales de conexión -->
+      <section id="errorState" class="state-panel state-panel--error" hidden role="alert">
+        <h2 class="state-title">Fallo de conexión interdimensional</h2>
+        <p id="errorMessage" class="state-description">
+          No fue posible conectar con el servidor.
+        </p>
+        <button type="button" id="retryBtn" class="btn btn-portal">
+          Reintentar Conexión
+        </button>
+      </section>
+
+      <!-- Cuadrícula de Tarjetas de Personajes -->
+      <section
+        id="charactersGrid"
+        class="characters-grid"
+        aria-label="Resultados de personajes"
+        hidden
+      ></section>
+
+      <!-- Controles de Paginación -->
+      <nav id="paginationBar" class="pagination-bar" aria-label="Paginación de resultados" hidden>
+        <button type="button" id="prevPageBtn" class="btn btn-ghost">
+          ← Anterior
+        </button>
+        <span id="paginationIndicator" class="pagination-indicator">Página 1 de 1</span>
+        <button type="button" id="nextPageBtn" class="btn btn-ghost">
+          Siguiente →
+        </button>
+      </nav>
+    </main>
+
+    <footer class="app-footer">
+      <p>
+        Proyecto de Metodología No Code · Datos en tiempo real provistos por
+        <a href="https://rickandmortyapi.com/" target="_blank" rel="noopener noreferrer">
+          The Rick and Morty API
+        </a>
+      </p>
+    </footer>
+  </div>
+
+  <!-- ======================================================================
+       MODAL DE FICHA COMPLETA (EXPEDIENTE TÉCNICO AMPLIADO)
+       ====================================================================== -->
+  <div
+    id="dossierModal"
+    class="modal-overlay"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+    hidden
+  >
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="panel-code">ARCHIVO CLASIFICADO // CITADEL-DB</span>
+          <h2 id="modalTitle" class="sr-only">Expediente completo del personaje</h2>
+        </div>
+        <button
+          type="button"
+          id="modalCloseBtn"
+          class="modal-close"
+          aria-label="Cerrar expediente"
+        >
+          ×
+        </button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Carga secuencial sin type="module" para compatibilidad directa file:// y servidor local -->
+  <script src="js/utils.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
